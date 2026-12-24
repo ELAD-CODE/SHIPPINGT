@@ -245,7 +245,10 @@ function buildUnsupportedCarrierError(analysis: AnalyzedShipment): TrackingError
         : 'מעקב אווירי בזמן אמת (AWB) אינו זמין כרגע דרך TrackingMore בחשבון זה. לחץ על הקישור למעקב ישיר באתר חברת התעופה.';
   } else {
     const carrierName = analysis.carrier?.nameHebrew || analysis.carrier?.name || 'חברת הספנות';
-    errorMsg = `זוהה ${analysis.shipmentTypeLabel} של ${carrierName}`;
+    errorMsg =
+      analysis.shipmentType === 'container'
+        ? `זוהתה מכולה ימית של ${carrierName}`
+        : `זוהה ${analysis.shipmentTypeLabel} של ${carrierName}`;
     details =
       analysis.container && !analysis.container.isValidCheckDigit
         ? 'שים לב: ספרת הביקורת של מספר המכולה לא תואמת לתקן ISO 6346 — ודא שהמספר הוקלד נכון. חברת ספנות זו אינה נתמכת ב-TrackingMore; ניתן לבדוק ישירות באתר חברת הספנות.'
