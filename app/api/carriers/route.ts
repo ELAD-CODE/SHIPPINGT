@@ -6,6 +6,8 @@
 import { NextResponse } from 'next/server';
 import { getAllCarriers } from '@/lib/carriers';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const carriers = getAllCarriers();
@@ -16,6 +18,8 @@ export async function GET() {
         code: carrier.code,
         name: carrier.name,
         nameHebrew: carrier.nameHebrew,
+        category: carrier.category,
+        supportedByApi: carrier.trackingMoreCode !== null,
       })),
     });
   } catch (error) {

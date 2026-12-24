@@ -6,25 +6,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getTrackingDetails } from '@/lib/trackingmore';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
     const trackingNumber = searchParams.get('trackingNumber');
     const carrier = searchParams.get('carrier');
 
-    // Validate input
     if (!trackingNumber || !trackingNumber.trim()) {
       return NextResponse.json(
         {
           success: false,
+          code: 'MISSING_INPUT',
           error: 'מספר מעקב לא תקין',
         },
         { status: 400 }
       );
     }
 
-    // Get tracking details
-    const result = await getTrackingDetails(trackingNumber.trim(), carrier || undefined);
+    const result = await getTrackingDetails(
+      trackingNumber.trim(),
+      carrier?.trim() || undefined
+    );
 
     return NextResponse.json(result);
   } catch (error) {
@@ -33,6 +37,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
+        code: 'API_ERROR',
         error: 'שגיאה בשרת',
         details: error instanceof Error ? error.message : 'Unknown error',
       },
