@@ -1,26 +1,34 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import '@/styles/globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0066cc',
+};
+
 export const metadata: Metadata = {
   title: 'מערכת מעקב משלוחים בינלאומית',
-  description: 'מעקב משלוחים בינלאומיים עם תמיכה ב-1200+ ספקים ברחבי העולם',
+  description: 'מעקב משלוחים, מכולות ושטרי מטען בינלאומיים עם תמיכה ב-1200+ ספקים ברחבי העולם',
   keywords: [
     'מעקב משלוחים',
+    'מעקב מכולות',
+    'שטר מטען',
+    'AWB',
     'tracking',
     'shipment',
     'international shipping',
     'trackingmore api',
     'דואר בינלאומי',
   ],
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
   openGraph: {
     type: 'website',
-    title: 'מערכת מעקב משלוחים',
-    description: 'מעקב משלוחים בינלאומיים בקלות',
+    title: 'מערכת מעקב משלוחים בינלאומית',
+    description: 'מעקב משלוחים, מכולות ושטרי מטען בקלות',
     siteName: 'Shipment Tracking',
   },
 };
@@ -32,10 +40,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="he" dir="rtl" className="scroll-smooth">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="theme-color" content="#0066cc" />
-      </head>
       <body className={`${inter.className} bg-gradient-to-b from-gray-50 to-white text-gray-900`}>
         <div className="min-h-screen flex flex-col">
           {/* Header */}
@@ -45,7 +49,7 @@ export default function RootLayout({
                 🌍 מעקב משלוחים בינלאומי
               </h1>
               <p className="text-sm text-gray-600 mt-1">
-                עקוב משלוחים בקלות מ-1200+ ספקי שילוח ברחבי העולם
+                מעקב מכולות, שטרי מטען (B/L ו-AWB) וחבילות מ-1,200+ ספקים ברחבי העולם
               </p>
             </div>
           </header>
@@ -63,8 +67,8 @@ export default function RootLayout({
                 <div>
                   <h3 className="text-white font-bold mb-4">אודות המערכת</h3>
                   <p className="text-sm leading-relaxed">
-                    מערכת מעקב משלוחים מתקדמת המציעה מעקב בזמן אמת למעל 1200 ספקי שילוח
-                    בינלאומיים.
+                    מערכת מעקב משלוחים מתקדמת המזהה אוטומטית מספרי מכולות, שטרי מטען ימיים
+                    ואוויריים וחבילות ממעל 1,200 ספקי שילוח בינלאומיים.
                   </p>
                 </div>
 
@@ -74,10 +78,12 @@ export default function RootLayout({
                   <ul className="text-sm space-y-2">
                     <li>
                       <a
-                        href="#"
+                        href="https://wa.me/972528420009"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-blue-400 transition-colors"
                       >
-                        עזרה וחיבור קשר
+                        עזרה ויצירת קשר
                       </a>
                     </li>
                     <li>
@@ -108,6 +114,8 @@ export default function RootLayout({
                       💬{' '}
                       <a
                         href="https://wa.me/972528420009"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="hover:text-blue-400 transition-colors"
                       >
                         הודעה בוואצאפ
@@ -121,10 +129,10 @@ export default function RootLayout({
               {/* Powered By */}
               <div className="border-t border-gray-700 pt-8">
                 <p className="text-center text-sm">
-                  © 2025 מערכת מעקב משלוחים. כל הזכויות שמורות.
+                  © 2026 מערכת מעקב משלוחים. כל הזכויות שמורות.
                 </p>
                 <p className="text-center text-xs mt-2 text-gray-500">
-                  Powered by TrackingMore API • 1,200+ Carriers Worldwide
+                  Powered by TrackingMore API v4 • 1,200+ Carriers Worldwide
                 </p>
               </div>
             </div>
